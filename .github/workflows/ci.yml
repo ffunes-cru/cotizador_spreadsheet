@@ -37,6 +37,11 @@ jobs:
           repository: ffunes-cru/cotizador
           ref: main
           path: cotizador
+      # Dependencia del cotizador: el concesionario es la empresa
+      - uses: actions/checkout@v4
+        with:
+          repository: ffunes-cru/concesionarios
+          path: concesionarios
       - uses: actions/checkout@v4
         with:
           repository: OCA/spreadsheet
@@ -69,7 +74,7 @@ jobs:
               # Sin Chrome y websocket-client, Odoo saltea los tests de navegador sin avisar
               apt-get install -y -qq /tmp/chrome.deb python3-websocket > /dev/null
               mkdir -p /ws/addons && chown odoo /ws/addons
-              cp -r /src/cotizador_spreadsheet /src/cotizador /src/oca-spreadsheet/spreadsheet_oca /ws/addons/
+              cp -r /src/cotizador_spreadsheet /src/cotizador /src/concesionarios /src/oca-spreadsheet/spreadsheet_oca /ws/addons/
               chown -R odoo /ws
               runuser -u odoo -- odoo --addons-path=/ws/addons \
                 --db_host=localhost --db_port="$DB_PORT" --db_user=odoo --db_password=odoo \
